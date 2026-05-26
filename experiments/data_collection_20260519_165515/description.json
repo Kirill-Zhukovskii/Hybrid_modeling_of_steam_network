@@ -1,0 +1,110 @@
+{
+    "server": {
+        "server": {
+            "name": "AFoF OPC UA Server",
+            "url": "opc.tcp://AFoF:4842"
+        }
+    },
+    "number_of_samples": 100000,
+    "sample_time_s": 0.2,
+    "stability_error_pct": 1.0,
+    "min_wait_steps_after_stable": 500,
+    "max_wait_steps_after_stable": 1000,
+    "max_steps_without_stability": 1500,
+    "inputs": [
+        {
+            "name": "HP header pressure",
+            "node_id": "ns=2;s=TYPES!A!ANALOG_SIGNAL!XA10.ANALOG_VALUE",
+            "value": 8.5,
+            "min": 8.0,
+            "max": 9,
+            "Unnamed: 5": NaN
+        },
+        {
+            "name": "LP header consumption valve",
+            "node_id": "ns=2;s=TYPES!A!ANALOG_SIGNAL!XA111.ANALOG_VALUE",
+            "value": 1.0,
+            "min": 0.5,
+            "max": 1,
+            "Unnamed: 5": NaN
+        }
+    ],
+    "outputs": [
+        {
+            "name": "HP header pressure",
+            "node_id": "ns=2;s=TYPES!A!ANALOG_SIGNAL!XA11.ANALOG_VALUE"
+        },
+        {
+            "name": "MP steam consumption",
+            "node_id": "ns=2;s=TYPES!A!ANALOG_SIGNAL!XA13.ANALOG_VALUE"
+        },
+        {
+            "name": "MP-LP reduction steam flow",
+            "node_id": "ns=2;s=TYPES!A!ANALOG_SIGNAL!XA15.ANALOG_VALUE"
+        },
+        {
+            "name": "MP steam flow to accumulator",
+            "node_id": "ns=2;s=TYPES!A!ANALOG_SIGNAL!XA16.ANALOG_VALUE"
+        },
+        {
+            "name": "HP-MP reduction steam flow",
+            "node_id": "ns=2;s=TYPES!A!ANALOG_SIGNAL!XA26.ANALOG_VALUE"
+        },
+        {
+            "name": "Generator power",
+            "node_id": "ns=2;s=TYPES!A!ANALOG_SIGNAL!XA34.ANALOG_VALUE"
+        },
+        {
+            "name": "LP header pressure",
+            "node_id": "ns=2;s=TYPES!A!ANALOG_SIGNAL!XA37.ANALOG_VALUE"
+        },
+        {
+            "name": "LP steam consumers total",
+            "node_id": "ns=2;s=TYPES!A!ANALOG_SIGNAL!XA42.ANALOG_VALUE"
+        },
+        {
+            "name": "Steam from turbine to LP header",
+            "node_id": "ns=2;s=TYPES!A!ANALOG_SIGNAL!XA44.ANALOG_VALUE"
+        },
+        {
+            "name": "Steam from accumulator",
+            "node_id": "ns=2;s=TYPES!A!ANALOG_SIGNAL!XA45.ANALOG_VALUE"
+        },
+        {
+            "name": "Aux. condenser steam flow",
+            "node_id": "ns=2;s=TYPES!A!ANALOG_SIGNAL!XA56.ANALOG_VALUE"
+        },
+        {
+            "name": "Steam flow power boiler",
+            "node_id": "ns=2;s=TYPES!A!ANALOG_SIGNAL!XA57.ANALOG_VALUE"
+        },
+        {
+            "name": "MP header pressure",
+            "node_id": "ns=2;s=TYPES!A!ANALOG_SIGNAL!XA83.ANALOG_VALUE"
+        },
+        {
+            "name": "HP turbine steam flow",
+            "node_id": "ns=2;s=TYPES!A!ANALOG_SIGNAL!XA97.ANALOG_VALUE"
+        },
+        {
+            "name": "Steam flow from recovery boiler",
+            "node_id": "ns=2;s=TYPES!A!ANALOG_SIGNAL!XA99.ANALOG_VALUE"
+        },
+        {
+            "name": "date",
+            "node_id": "ns=2;s=TYPES!E!EXPERIMENT_CONTROL!ECCO.SIMULATION_CURRENT_TIME"
+        }
+    ],
+    "algorithm": [
+        "Read full observation from OPC UA.",
+        "Immediately append observation to CSV.",
+        "Check whether previous action reached stable PV or timeout.",
+        "If stable, sample new random action from least-used inputs.",
+        "Write action to OPC UA.",
+        "Repeat until number_of_samples is reached."
+    ],
+    "files": {
+        "data": "experiments\\data_collection_20260519_165515\\data.csv",
+        "description": "experiments\\data_collection_20260519_165515\\description.json"
+    }
+}

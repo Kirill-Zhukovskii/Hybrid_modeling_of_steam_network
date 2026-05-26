@@ -1,0 +1,6 @@
+{
+    "server": {
+        "name": "AFoF OPC UA Server",
+        "url": "opc.tcp://AFoF:4842"
+    }
+}

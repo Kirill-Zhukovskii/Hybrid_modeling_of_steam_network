@@ -1,0 +1,3 @@
+"name","node_id","value","min","max",
+"HP header pressure","ns=2;s=TYPES!A!ANALOG_SIGNAL!XA10.ANALOG_VALUE",8.5,8,9
+"LP header consumption valve","ns=2;s=TYPES!A!ANALOG_SIGNAL!XA111.ANALOG_VALUE",1,0.5,1
